@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16834b">
+<meta name="description" content="PILAHIN membantu mengenali dan memilah sampah.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PILAHIN - Pilah Sampah</title>
+<style>
+:root{--green:#16834b;--dark:#105b36;--mint:#eaf7ef;--ink:#183328;--muted:#64756b}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(140deg,#16834b,#0e6038);color:white;padding:26px 20px 30px;border-radius:0 0 26px 26px}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;opacity:.9}.hero{font-size:28px;font-weight:850;line-height:1.15;margin:12px 0 8px}.sub{font-size:14px;opacity:.9}
+main{max-width:680px;margin:auto;padding:16px 16px 34px}.panel{background:white;border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 5px 18px #173c2510}
+h2{font-size:18px;margin:0 0 12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.upload{border:0;border-radius:13px;padding:13px 14px;background:var(--green);color:white;font-weight:750;font-size:14px;cursor:pointer;text-align:center;display:block;width:100%}
+button.secondary{background:var(--mint);color:var(--dark)}button:active{transform:scale(.99)}
+input[type=text]{width:100%;border:1px solid #d7e4da;border-radius:12px;padding:14px;font-size:15px;margin:4px 0 10px;outline-color:var(--green)}
+input[type=file]{display:none}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
+#preview{display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin:12px 0;background:#eef3ef}
+.result{display:none;border-left:5px solid var(--green);background:#f0f8f2;padding:14px;border-radius:12px;margin-top:13px}
+.result strong{font-size:17px}.tag{display:inline-block;background:#dcefe2;color:#155c37;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;margin:6px 0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.cat{background:#f3f8f4;border-radius:13px;padding:13px 8px;text-align:center;font-size:13px;font-weight:750}.emoji{font-size:26px;display:block;margin-bottom:5px}
+ul{padding-left:20px;margin:8px 0;color:#40564a;font-size:14px;line-height:1.65}
+footer{text-align:center;color:#748078;font-size:12px;padding:8px 20px 24px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">♻ PILAHIN</div>
+ <div class="hero">Sampah terpilah,<br>lingkungan lebih indah.</div>
+ <div class="sub">Kenali sampahmu. Pilah mulai dari rumah.</div>
+</header>
+<main>
+ <section class="panel">
+  <h2>🔎 Cari jenis sampah</h2>
+  <input id="search" type="text" placeholder="Contoh: kulit pisang, botol plastik, baterai..." autocomplete="off">
+  <button id="searchBtn">Identifikasi Sampah</button>
+  <div id="result" class="result" aria-live="polite"></div>
+ </section>
+ <section class="panel">
+  <h2>📷 Foto sampah</h2>
+  <label class="upload" for="camera">Buka Kamera HP</label>
+  <input id="camera" type="file" accept="image/*" capture="environment">
+  <img id="preview" alt="Foto sampah yang dipilih">
+  <div class="hint">Ambil foto atau pilih gambar dari galeri. Setelah itu, ketik nama benda pada kolom pencarian untuk melihat panduan pilah. Versi awal ini belum mengenali objek dari foto secara otomatis.</div>
+ </section>
+ <section class="panel">
+  <h2>♻ Kategori sampah</h2>
+  <div class="categories">
+   <div class="cat"><span class="emoji">🍃</span>Organik</div>
+   <div class="cat"><span class="emoji">🧴</span>Anorganik</div>
+   <div class="cat"><span class="emoji">⚠️</span>B3</div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>🌱 Tips memilah sampah</h2>
+  <ul>
+   <li>Pisahkan sampah organik dan anorganik.</li>
+   <li>Bersihkan dan keringkan kemasan sebelum didaur ulang.</li>
+   <li>Pisahkan baterai, lampu, dan limbah elektronik dari sampah rumah tangga biasa.</li>
+   <li>Kurangi barang sekali pakai dan gunakan kembali barang yang masih layak.</li>
+  </ul>
+ </section>
+</main>
+<footer>PILAHIN • Belajar memilah sampah dari hal sederhana</footer>
+<script>
+const data = [
+ {keys:["kulit pisang","sisa makanan","nasi","sayur","daun","rumput","ampas kopi","kulit buah","cangkang telur"],name:"Sampah Organik",cat:"Organik",how:"Pisahkan dari plastik dan bahan lain. Dapat diolah menjadi kompos jika sesuai dan tidak tercampur bahan berbahaya."},
+ {keys:["botol plastik","plastik","gelas plastik","kardus","kertas","koran","kaleng","botol kaca","kaca","logam"],name:"Sampah Anorganik",cat:"Anorganik",how:"Kosongkan isinya, bilas bila perlu, keringkan, lalu pilah berdasarkan bahan. Setorkan ke bank sampah atau fasilitas daur ulang yang menerima jenis tersebut."},
+ {keys:["baterai","aki","lampu","obat kedaluwarsa","cat","oli","pestisida","elektronik","e-waste"],name:"Sampah B3 / khusus",cat:"B3",how:"Jangan dicampur dengan sampah biasa atau dibakar. Simpan terpisah dengan aman dan serahkan ke tempat pengumpulan limbah B3 atau fasilitas resmi."}
+];
+const result=document.getElementById("result");
+function identify(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ if(!q){result.style.display="block";result.innerHTML="<strong>Masukkan nama sampah terlebih dahulu.</strong>";return}
+ const found=data.find(group=>group.keys.some(k=>q.includes(k)||k.includes(q)));
+ if(found){result.style.display="block";result.innerHTML=`<span class="tag">${found.cat}</span><br><strong>${found.name}</strong><p>${found.how}</p>`}
+ else {result.style.display="block";result.innerHTML="<strong>Belum ditemukan.</strong><p>Coba gunakan nama yang lebih umum. Jika ragu, jangan campur dengan sampah daur ulang atau limbah khusus sebelum memastikan jenisnya.</p>"}
+}
+document.getElementById("searchBtn").addEventListener("click",identify);
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")identify()});
+document.getElementById("camera").addEventListener("change",e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const img=document.getElementById("preview");img.src=URL.createObjectURL(f);img.style.display="block";
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
